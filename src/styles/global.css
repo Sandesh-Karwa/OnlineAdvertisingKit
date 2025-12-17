@@ -1,0 +1,65 @@
+:root {
+  /* Core palette */
+  --bg0: #070a12;
+  --bg1: #0b1020;
+
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel2: rgba(255, 255, 255, 0.045);
+  --border: rgba(255, 255, 255, 0.12);
+
+  --text: #eaf0ff;
+  --muted: rgba(234, 240, 255, 0.72);
+
+  --accent: #7aa2ff;
+  --accent2: #22c55e;
+  --danger: #fb7185;
+
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --shadow2: 0 10px 30px rgba(0, 0, 0, 0.30);
+
+  --radius: 16px;
+  --radius2: 20px;
+
+  --max: 1120px;
+
+  /* spacing scales */
+  --pad: clamp(14px, 2vw, 20px);
+  --pad2: clamp(16px, 2.2vw, 22px);
+  --gap: clamp(12px, 1.8vw, 18px);
+
+  /* fonts */
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background:
+    radial-gradient(800px 520px at 12% 0%, rgba(122,162,255,0.24), transparent 65%),
+    radial-gradient(900px 600px at 90% 20%, rgba(34,197,94,0.16), transparent 65%),
+    radial-gradient(850px 520px at 40% 110%, rgba(251,113,133,0.10), transparent 60%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 3px solid rgba(122,162,255,0.55);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+::selection { background: rgba(122,162,255,0.35); }
+
+/* nicer number alignment for dashboards */
+.numeric {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}

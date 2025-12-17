@@ -1,0 +1,218 @@
+/* ============ App shell ============ */
+.appShell { min-height: 100vh; display: flex; flex-direction: column; }
+
+.appHeader {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+  background: rgba(7,10,18,0.55);
+  border-bottom: 1px solid var(--border);
+}
+
+.appHeaderInner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 14px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.brandDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 7px rgba(122,162,255,0.16);
+  flex: 0 0 auto;
+}
+
+.brandText {
+  font-weight: 850;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.appHeaderHint {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ============ Main & Footer ============ */
+.appMain {
+  width: 100%;
+  flex: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 24px var(--pad) 28px;
+}
+
+.appFooter {
+  max-width: var(--max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px var(--pad);
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+
+/* ============ Page header ============ */
+.pageHeader { margin-bottom: 14px; }
+.pageHeaderCentered {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.pageTitleContainer {
+  margin: 0 auto;
+}
+
+.pageHeaderCentered .pageTitle {
+  margin-bottom: 8px;
+}
+
+.pageHeaderCentered .pageSubtitle {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.rowBetween {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pageTitle {
+  margin: 0 0 6px;
+  font-size: clamp(22px, 3.2vw, 30px);
+  letter-spacing: -0.2px;
+}
+
+.pageSubtitle {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  white-space: nowrap;
+}
+
+/* ============ Cards ============ */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  background: linear-gradient(180deg, var(--panel), var(--panel2));
+  box-shadow: var(--shadow);
+  padding: var(--pad2);
+  margin-bottom: var(--gap);
+}
+
+.card.error {
+  border-color: rgba(251,113,133,0.40);
+  background: linear-gradient(180deg, rgba(251,113,133,0.10), rgba(255,255,255,0.04));
+  color: #ffd7df;
+}
+
+/* ============ Links & Buttons ============ */
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.buttonLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.05);
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+  white-space: nowrap;
+}
+
+.buttonLink:hover {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.18);
+}
+
+.buttonLink:active { transform: translateY(0); }
+
+/* ============ Table (Campaign list) ============ */
+.tableWrap {
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.12);
+}
+
+/* horizontal scroll on mobile without breaking layout */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 520px;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  color: rgba(234,240,255,0.72);
+  padding: 12px 12px;
+  background: rgba(7,10,18,0.70);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.table tbody td {
+  padding: 12px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover td { background: rgba(122,162,255,0.06); }
+
+.emptyCell { color: var(--muted); padding: 18px 10px; }
+
+/* ============ Dashboard grid ============ */
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* 4 cols desktop, 2 cols tablet, 1 col mobile */
+@media (min-width: 1100px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 720px) and (max-width: 1099px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 719px) {
+  .grid { grid-template-columns: 1fr; }
+  .hideSm { display: none; }
+  .table { min-width: 460px; }
+}
